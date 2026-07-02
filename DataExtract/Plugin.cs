@@ -75,6 +75,7 @@ public class Plugin : BaseUnityPlugin {
 		ExtractScenarios();
 
 		ExtractTranslations();
+		ExtractBestiary();
 
 		yield return UniverseLib.RuntimeHelper.StartCoroutine(LoadMainScene());
 	}
@@ -809,6 +810,28 @@ public class Plugin : BaseUnityPlugin {
 				}
 			}
 			count++;
+		}
+	}
+
+	string csv(string text) {
+		if (text.Contains('"') || text.Contains(',') || text.Contains('\n')) {
+			text = text.Replace("\"", "\"\"");
+			return $"\"{text}\"";
+		} else {
+			return text;
+		}
+	}
+
+	void ExtractBestiary() {
+		Directory.CreateDirectory($"{targetDir}/bestiary");
+		using (StreamWriter fp = new StreamWriter($"{targetDir}/bestiary.csv")) {
+			fp.WriteLine("Key,Name,Type,Locations,HP,HP Cruciball,Melee,Ranged,Research/Kill,Research/Loot,Research/Card,Research Total,Loot Rate,Card Rate,Description,Dev Notes,Lore");
+			foreach (var enemy in Loading.AssetLoading.Instance.Bestiary.enemyDataList) {
+				fp.WriteLine($"{csv(enemy.LocKey)},{csv(enemy.NameLocalized)},{csv(enemy.Type.ToString())},{csv(enemy.location.ToString())},{enemy.MaxHealth},{enemy.MaxHealthCruciball},{enemy.MeleeAttackDamage},{enemy.RangedAttackDamage},{enemy.PointsOnKill},{enemy.PointsOnLoot},100,{enemy.ResearchPointTotal},{enemy.LootDropRate*100}%,{enemy.CardDropRate*100}%,{csv(enemy.DescriptionLocalized)},{csv(enemy.DevNotesLocalized)},{csv(enemy.LoreLocalized)}");
+
+
+				WritePNG($"{targetDir}/bestiary/{enemy.LocKey}.png", enemy.encirclepediaSprite, 4);
+			}
 		}
 	}
 }
