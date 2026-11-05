@@ -1,0 +1,42 @@
+Goal: Maybe, like, a combination of:
+* Beat act 3, or act 4
+* As one character, or all characters
+* At a minimum cruciball level?
+* multiple times?
+Default could be, like, beat act 3 as one character, 3 times, or something? But let players diddle the numbers.
+
+Items:
+* Random common relic (immediately, and then at the start of subsequent runs) [multiple]
+* Random rare relic (ditto) [multiple]
+* Choose one of three boss relics (ditto) [limited number, just 2? because otherwise the ui would be annoying]
+* Progressive orb rarity access [x2] (optional?)
+* Unlock access to every relic individually (a la balatro AP) (optional)
+* Progressive number of orb options available in end-of-battle UI [start with just 2, end with 5?]
+  * Ditto for number of relic options from elites, and from chests, and orbs/relics in shops
+* Lock you on a high Cruciball and progressive unlock lower levels? (optional?)
+  * Or lock you on a low Cruciball and progressive unlock higher levels, if you have a high cruciball as your goal (or have additional checks on higher cruciballs?)
+* Class unlocks [x3] (optional, or have them unlocked immediately)
+* Progressive max HP
+* Filler items: free heals, gold, upgrade a random orb
+
+Checks:
+* First time you reach each floor [40/46 for act 4] (note: some floors are skippable, those checks would nee to be flagged differently in logic)
+  * -sanity version: first time you reach each location on the map [102/108]
+* First time beating each miniboss and boss
+* First time beating each individual enemy (optional)
+* First n times you would get a relic? Replacing the relic drop.
+	* First n per act?
+  * Or, just have a bunch of them shuffled into the relic pool?
+* Shop contents, so you have to buy unlocks (but can see what they are ahead of time)?
+	* One shop layout per act?
+* Similarly, the three relics in the pachinko minigame? Per act?
+* All of these: potentially also per class?
+
+Mod name: obviously has to be "Archipeglago"
+
+Other configurables:
+* Are alt classes unlocked immediately, unlocked through normal unlock rules, or checks
+	* Alternatively, just one class that has access to _all_ orbs/relics
+* Is act 4 access unlocked immediately, or do you have to beat the game as all 4 classes first
+* Other randomisation, for fun?
+	* Shuffle enemies between encounters, so they don't match their pegboards

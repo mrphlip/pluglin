@@ -1,0 +1,19 @@
+using System;
+using BepInEx;
+using BepInEx.Logging;
+using HarmonyLib;
+
+namespace Archipeglago;
+
+[BepInPlugin(MyPluginInfo.PLUGIN_GUID, MyPluginInfo.PLUGIN_NAME, MyPluginInfo.PLUGIN_VERSION)]
+public class Plugin : BaseUnityPlugin {
+    private readonly Harmony harmony = new Harmony(MyPluginInfo.PLUGIN_GUID);
+    internal static new ManualLogSource Logger;
+
+    private void Awake() {
+        Logger = base.Logger;
+
+        harmony.PatchAll();
+        Logger.LogInfo($"Plugin {MyPluginInfo.PLUGIN_GUID} is loaded!");
+    }
+}
