@@ -3,3 +3,4 @@
 /extract
 */bin
 */obj
+*/.nuget
