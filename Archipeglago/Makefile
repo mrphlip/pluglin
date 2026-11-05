@@ -20,18 +20,25 @@ Archipeglago.zip: $(TARGET_RELEASE) icon.png README.md CHANGELOG.md manifest.jso
 	zip -j Archipeglago.zip $(TARGET_RELEASE) $(DEPS) icon.png README.md CHANGELOG.md manifest.json
 zip: Archipeglago.zip
 
-all: debug release zip
+peglin.apworld: peglin/*
+	rm -f peglin.apworld
+	zip -r peglin.apworld peglin/*
+apworld: peglin.apworld
 
-install: $(TARGET_DEBUG)
+all: debug release zip apworld
+
+install: $(TARGET_DEBUG) peglin.apworld
 	cp $(TARGET_DEBUG) $(DEPS) ../BepInEx/plugins
+	cp peglin.apworld ../Archipelago/custom_worlds
 
-instrelease: $(TARGET_RELEASE)
+instrelease: $(TARGET_RELEASE) peglin.apworld
 	cp $(TARGET_RELEASE) $(DEPS) ../BepInEx/plugins
+	cp peglin.apworld ../Archipelago/custom_worlds
 
 uninstall:
-	rm -f ../BepInEx/plugins/Archipeglago.dll
+	rm -f ../BepInEx/plugins/Archipeglago.dll ../Archipelago/custom_worlds/peglin.apworld
 
 clean:
 	rm -rf .nuget bin obj Archipeglago.zip
 
-.PHONY: all debug release zip install instrelease uninstall clean
+.PHONY: all debug release zip apworld install instrelease uninstall clean

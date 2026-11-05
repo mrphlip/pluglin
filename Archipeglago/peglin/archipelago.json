@@ -1,0 +1,8 @@
+{
+	"game": "Peglin",
+	"minimum_ap_version": "0.6.8",
+	"world_version": "0.0.1",
+	"version": 7,
+	"compatible_version": 7,
+	"authors": ["phlip"]
+}
