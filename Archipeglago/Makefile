@@ -39,6 +39,6 @@ uninstall:
 	rm -f ../BepInEx/plugins/Archipeglago.dll ../Archipelago/custom_worlds/peglin.apworld
 
 clean:
-	rm -rf .nuget bin obj Archipeglago.zip
+	rm -rf .nuget bin obj Archipeglago.zip peglin.apworld
 
 .PHONY: all debug release zip apworld install instrelease uninstall clean

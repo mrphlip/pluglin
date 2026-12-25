@@ -1,9 +1,9 @@
 Goal: Maybe, like, a combination of:
 * Beat act 3, or act 4
-* As one character, or all characters
+* As any character, or all characters
 * At a minimum cruciball level?
 * multiple times?
-Default could be, like, beat act 3 as one character, 3 times, or something? But let players diddle the numbers.
+Default could be, like, beat act 3 as any character, 3 times, or something? But let players diddle the numbers.
 
 Items:
 * Random common relic (immediately, and then at the start of subsequent runs) [multiple]
@@ -40,3 +40,4 @@ Other configurables:
 * Is act 4 access unlocked immediately, or do you have to beat the game as all 4 classes first
 * Other randomisation, for fun?
 	* Shuffle enemies between encounters, so they don't match their pegboards
+* Deathlink
