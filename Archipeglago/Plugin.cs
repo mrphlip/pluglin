@@ -16,6 +16,7 @@ public class Plugin : BaseUnityPlugin {
 
 		harmony.PatchAll();
 		Logger.LogInfo($"Plugin {MyPluginInfo.PLUGIN_GUID} is loaded!");
+		Assets.Register();
 	}
 
 	[HarmonyPatch(typeof(Loading.AssetLoading), "LoadAllAssets")]
