@@ -55,5 +55,7 @@ class PeglinWorld(World):
 
 	def fill_slot_data(self) -> dict[str, Any]:
 		return {
-			"options": self.options.as_dict("thing_doer"),
+			"options": self.options.as_dict(
+				"goal_act", "goal_class", "goal_cruciball", "goal_count",
+			),
 		}

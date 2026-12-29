@@ -29,14 +29,12 @@ all: debug release zip apworld
 
 install: $(TARGET_DEBUG) peglin.apworld
 	cp $(TARGET_DEBUG) $(DEPS) ../BepInEx/plugins
-	cp peglin.apworld ../Archipelago/custom_worlds
 
 instrelease: $(TARGET_RELEASE) peglin.apworld
 	cp $(TARGET_RELEASE) $(DEPS) ../BepInEx/plugins
-	cp peglin.apworld ../Archipelago/custom_worlds
 
 uninstall:
-	rm -f ../BepInEx/plugins/Archipeglago.dll ../Archipelago/custom_worlds/peglin.apworld
+	rm -f ../BepInEx/plugins/Archipeglago.dll
 
 clean:
 	rm -rf .nuget bin obj Archipeglago.zip peglin.apworld

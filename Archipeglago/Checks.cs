@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using HarmonyLib;
 
 namespace Archipeglago;
@@ -89,7 +90,8 @@ public class CheckHandler {
 		[(3, "Row3.5-C")] = (7, 2),
 		[(3, "Row3.5-R")] = (7, 3),
 		[(3, "Row4-L(Treasure)")] = (8, 1),
-		[(3, "Row4-Center(Treasure")] = (8, 2),
+		// Having the unbalanced paren inside the string confuses my syntax highlighter for some reason :-/
+		[(3, "Row4-Center\x28Treasure")] = (8, 2),
 		[(3, "Row4-R(Treasure)")] = (8, 3),
 		[(3, "Row5-LL")] = (9, 1),
 		[(3, "Row5-L")] = (9, 2),
@@ -119,6 +121,11 @@ public class CheckHandler {
 		[(4, "BossNode")] = (6, 1),
 	};
 
+	public static readonly Dictionary<Options.GoalAct, (int, int)> FINAL_FLOOR = new() {
+		[Options.GoalAct.Act3] = (3, 14),
+		[Options.GoalAct.Act4] = (4, 6),
+	};
+
 	public static void CompleteCurrentFloor() {
 		if (Archipelago.Instance.session == null) {
 			return;
@@ -136,6 +143,43 @@ public class CheckHandler {
 		int checkid = act*20 + floor;
 
 		Archipelago.Instance.session.Locations.CompleteLocationChecks(checkid);
+
+		// Check if this is our final floor
+		var (goal_act, goal_floor) = FINAL_FLOOR[Archipelago.Instance.options.goal_act];
+		if (act == goal_act && floor == goal_floor) {
+			CompleteRun();
+		}
+	}
+
+	public static void CompleteRun() {
+		if (Archipelago.Instance.state.runComplete)
+			return;
+		Archipelago.Instance.state.runComplete = true;
+		Archipelago.Instance.Save();
+
+		Plugin.Logger.LogDebug("Run complete, checking conditions");
+		var cruciballManager = Utils.GetResource<Cruciball.CruciballManager>();
+		if (cruciballManager.currentCruciballLevel < Archipelago.Instance.options.goal_cruciball)
+			return;
+
+		// This counts as a victory, update the count
+		Peglin.ClassSystem.Class cls = StaticGameData.chosenClass;
+		Archipelago.Instance.state.goalCount[(int)cls]++;
+		Archipelago.Instance.Save();
+
+		// Is our goal completed?
+		int count = 0;
+		switch(Archipelago.Instance.options.goal_class) {
+			case Options.GoalClass.Any:
+				count = Archipelago.Instance.state.goalCount.Sum();
+				break;
+			case Options.GoalClass.All:
+				count = Archipelago.Instance.state.goalCount.Min();
+				break;
+		}
+		if (count >= Archipelago.Instance.options.goal_count) {
+			Archipelago.Instance.session.SetGoalAchieved();
+		}
 	}
 
 	// Send the check immediately on battle victory, for timely unlocking
