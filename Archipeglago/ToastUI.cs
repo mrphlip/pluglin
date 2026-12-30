@@ -110,6 +110,15 @@ public class ToastUI : MonoBehaviour {
 		return newobj;
 	}
 
+	public static void ShowThreaded(string message) {
+		// Convenience method for when we're responding to something off the main thread
+		// eg from the Archipelago socket, which is read in a background thread
+
+		// This is a static method and access `Instance` in the callback too, so that
+		// even BuildUI is called in the main thread
+		BepInEx.ThreadingHelper.Instance.StartSyncInvoke(() => Instance.Show(message));
+	}
+
 	public void Show(string message) {
 		switch (state) {
 			case State.INACTIVE:

@@ -1,6 +1,9 @@
 using System;
 using Archipelago.MultiClient.Net;
 using Archipelago.MultiClient.Net.Enums;
+using Archipelago.MultiClient.Net.Helpers;
+using Archipelago.MultiClient.Net.MessageLog.Messages;
+using Archipelago.MultiClient.Net.Models;
 using Newtonsoft.Json.Linq;
 
 namespace Archipeglago;
@@ -31,6 +34,8 @@ public class Archipelago {
 			session.Socket.PacketsSent += OnPacketSent;
 			session.Socket.PacketReceived += OnPacketReceived;
 #endif
+			session.MessageLog.OnMessageReceived += OnMessageReceived;
+
 			res = session.TryConnectAndLogin(
 				GAME_NAME,
 				name,
@@ -109,6 +114,7 @@ public class Archipelago {
 
 			if (shouldReturn) {
 				Save();
+				ItemToast(item, null);
 				return (ItemType)item.ItemId;
 			}
 		}
@@ -116,6 +122,56 @@ public class Archipelago {
 		// since if we end up loading an old value, it'll just end up skipping past
 		// all those filler items again anyway
 		return null;
+	}
+
+	private void OnMessageReceived(LogMessage message) {
+		if (message is ItemSendLogMessage itemsend) {
+			// Show toast if this is an item we're sending to someone else
+			// (items we're sending to ourselves will show up as received-item toasts)
+			if (itemsend.IsSenderTheActivePlayer && !itemsend.IsReceiverTheActivePlayer) {
+				ItemToast(itemsend.Item, itemsend.Receiver);
+			}
+		}
+	}
+
+	/*
+	public const string COLOUR_PROGRESSION = "#AF99EF"; // plum
+	public const string COLOUR_USEFUL = "#6D8BE8"; // slateblue
+	public const string COLOUR_FILLER = "#00EEEE"; // cyan
+	public const string COLOUR_TRAP = "#FA8072"; // salmon
+	*/
+	// The official colours are intended for a dark background
+	// make these colours darker for our light background
+	public const string COLOUR_PROGRESSION = "#7C6CA9";
+	public const string COLOUR_USEFUL = "#4D62A4";
+	public const string COLOUR_FILLER = "#00A8A8";
+	public const string COLOUR_TRAP = "#B15B51";
+
+	private void ItemToast(ItemInfo item, PlayerInfo receiver) {
+		string sprite, colour;
+		if (item.Flags.HasFlag(ItemFlags.Advancement)) {
+			sprite = Assets.SPRITE_PROGRESSION;
+			colour = COLOUR_PROGRESSION;
+		} else if (item.Flags.HasFlag(ItemFlags.NeverExclude)) {
+			sprite = Assets.SPRITE_USEFUL;
+			colour = COLOUR_USEFUL;
+		} else if (item.Flags.HasFlag(ItemFlags.Trap)) {
+			sprite = Assets.SPRITE_TRAP;
+			colour = COLOUR_TRAP;
+		} else {
+			sprite = Assets.SPRITE_AP;
+			colour = COLOUR_FILLER;
+		}
+
+		string message;
+		if (receiver != null) {
+			message = $"Sent <color={colour}>{item.ItemDisplayName}</color> to {receiver.Name} {sprite}";
+		} else if (item.Player == session.Players.ActivePlayer) {
+			message = $"{sprite} Found <color={colour}>{item.ItemDisplayName}</color>!";
+		} else {
+			message = $"{sprite} Received <color={colour}>{item.ItemDisplayName}</color> from {item.Player.Name}";
+		}
+		ToastUI.ShowThreaded(message);
 	}
 
 	public void NewRun() {

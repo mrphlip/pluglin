@@ -12,11 +12,13 @@ public class Assets {
 	public static readonly Sprite ARCHIPELAGO = MakeSprite(ARCHIPELAGOES, new Rect(0, 0, 16, 16));
 	public static readonly Sprite USEFUL = MakeSprite(ARCHIPELAGOES, new Rect(16, 0, 16, 16));
 	public static readonly Sprite PROGRESSION = MakeSprite(ARCHIPELAGOES, new Rect(32, 0, 16, 16));
+	public static readonly Sprite TRAP = MakeSprite(ARCHIPELAGOES, new Rect(48, 0, 16, 16));
 	public static readonly Sprite TOASTBG = MakeSprite(typeof(Assets).Assembly, "toast.png");
 
 	public const string SPRITE_AP = "<voffset=-0.2em><size=200%><sprite name=\"ARCHIPELAGO\"></size></voffset>";
 	public const string SPRITE_USEFUL = "<voffset=-0.2em><size=200%><sprite name=\"ARCHIPELAGO_USEFUL\"></size></voffset>";
 	public const string SPRITE_PROGRESSION = "<voffset=-0.2em><size=200%><sprite name=\"ARCHIPELAGO_PROGRESSION\"></size></voffset>";
+	public const string SPRITE_TRAP = "<voffset=-0.2em><size=200%><sprite name=\"ARCHIPELAGO_TRAP\"></size></voffset>";
 
 	public static byte[] GetAsset(Assembly assembly, string assetname) {
 		string fullname = $"{assembly.GetName().Name}.assets.{assetname}";
@@ -104,6 +106,7 @@ public class Assets {
 		RegisterTextSprite(spriteAsset, "ARCHIPELAGO", 0, baseSheet.height, 16, 16);
 		RegisterTextSprite(spriteAsset, "ARCHIPELAGO_USEFUL", 16, baseSheet.height, 16, 16);
 		RegisterTextSprite(spriteAsset, "ARCHIPELAGO_PROGRESSION", 32, baseSheet.height, 16, 16);
+		RegisterTextSprite(spriteAsset, "ARCHIPELAGO_TRAP", 48, baseSheet.height, 16, 16);
 		spriteAsset.UpdateLookupTables();
 	}
 	private static void RegisterTextSprite(TMP_SpriteAsset spriteAsset, string name, int x, int y, int w, int h) {

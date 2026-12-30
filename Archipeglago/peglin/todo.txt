@@ -1,12 +1,12 @@
 * Build login UI
 * Implement a whole bunch more options/checks/items
 	* cf brainstorm.txt
-* Build toast UI for when items are sent/received
 * Implement saving/loading
 	* Things that we're overriding, like class unlocks and cruciball unlocks, need to be careful with the saving, that we keep the progress but don't clobber the player's vanilla save
 * Need to figure out what to do when the check count is smaller than the important item count
 	* Leave out some of the "useful" items?
 	* Raise an error?
+	* Add extra checks, eg shuffled into the orb/relic pools?
 * Something something logic rules
 * Other general tweaks we can think of
 	* Disable "Custom Start"
