@@ -12,6 +12,7 @@ public class Assets {
 	public static readonly Sprite ARCHIPELAGO = MakeSprite(ARCHIPELAGOES, new Rect(0, 0, 16, 16));
 	public static readonly Sprite USEFUL = MakeSprite(ARCHIPELAGOES, new Rect(16, 0, 16, 16));
 	public static readonly Sprite PROGRESSION = MakeSprite(ARCHIPELAGOES, new Rect(32, 0, 16, 16));
+	public static readonly Sprite TOASTBG = MakeSprite(typeof(Assets).Assembly, "toast.png");
 
 	public const string SPRITE_AP = "<voffset=-0.2em><size=200%><sprite name=\"ARCHIPELAGO\"></size></voffset>";
 	public const string SPRITE_USEFUL = "<voffset=-0.2em><size=200%><sprite name=\"ARCHIPELAGO_USEFUL\"></size></voffset>";
