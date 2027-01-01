@@ -37,75 +37,34 @@ public class ToastUI : MonoBehaviour {
 	}
 
 	private static ToastUI BuildUI() {
-		var panel = new GameObject(
-			"ArchipelagoToast",
-			typeof(RectTransform),
-			typeof(ToastUI),
-			typeof(Canvas)
-		);
-		var newobj = panel.GetComponent<ToastUI>();
+		var cam = Camera.main;
 
 		float width = Assets.TOASTBG.rect.width * BGIMGSCALE;
 		float height = Assets.TOASTBG.rect.height * BGIMGSCALE;
-
-		var cam = Camera.main;
-
-		var transform = panel.GetComponent<RectTransform>();
-		transform.SetParent(cam.transform, false);
-		transform.sizeDelta = new Vector2(width, height);
-		// Figure out location and scaling factors based off camera settings
-		// so that it ends up in the same position/size on screen
-		float viewheight = cam.orthographic ? cam.orthographicSize : Mathf.Tan(Mathf.Deg2Rad * (90 - cam.fieldOfView));
-		transform.localScale = new Vector3(viewheight, viewheight, viewheight);
-		newobj.onscreenPos = -viewheight + height * viewheight / 2;
-		newobj.offscreenPos = -viewheight - height * viewheight / 2;
-		transform.localPosition = new Vector3(0, newobj.offscreenPos, 1);
-
-		var canvas = panel.GetComponent<Canvas>();
+		var panel = UI.CreateObject("ArchipelagoToast", cam.gameObject, width, height);
+		var newobj = panel.AddComponent<ToastUI>();
+		var canvas = panel.AddComponent<Canvas>();
 		canvas.sortingLayerName = "UI Overlay";
 
-		var bg = new GameObject(
-			"ArchipelagoToastBackground",
-			typeof(RectTransform),
-			typeof(Image)
+		// Figure out location and scaling factors based off camera settings
+		// so that it ends up in the same position/size on screen
+		// With this calculation, a point at [0, -viewheight, 1] would be right at the bottom of screen
+		float viewheight = cam.orthographic ? cam.orthographicSize : Mathf.Tan(Mathf.Deg2Rad * (90 - cam.fieldOfView));
+		panel.transform.localScale = new Vector3(viewheight, viewheight, viewheight);
+		newobj.onscreenPos = -viewheight + height * viewheight / 2;
+		newobj.offscreenPos = -viewheight - height * viewheight / 2;
+		panel.transform.localPosition = new Vector3(0, newobj.offscreenPos, 1);
+
+		var bg = UI.CreateImage("ArchipelagoToastBackground", panel, Assets.TOASTBG);
+		bg.transform.localScale = new Vector3(BGIMGSCALE, BGIMGSCALE, BGIMGSCALE);
+
+		var textmesh = UI.CreateText(
+			"ArchipelagoToastText", panel, "", width / TEXTSCALE, height / TEXTSCALE,
+			TextAlignmentOptions.Midline, FONTSIZE/2, FONTSIZE
 		);
-
-		var bgtransform = bg.GetComponent<RectTransform>();
-		bgtransform.SetParent(transform, false);
-		bgtransform.localPosition = Vector3.zero;
-		bgtransform.sizeDelta = new Vector2(
-			Assets.TOASTBG.rect.width, Assets.TOASTBG.rect.height
-		);
-		bgtransform.localScale = new Vector3(BGIMGSCALE, BGIMGSCALE, BGIMGSCALE);
-
-		var bgimg = bg.GetComponent<Image>();
-		bgimg.sprite = Assets.TOASTBG;
-		bgimg.pixelsPerUnitMultiplier = 1;
-		bgimg.type = Image.Type.Simple;
-		bgimg.color = Color.white;
-
-		var textmesh = new GameObject(
-			"ArchipelagoToastText",
-			typeof(RectTransform),
-			typeof(TextMeshProUGUI)
-		);
-		var texttransform = textmesh.GetComponent<RectTransform>();
-		texttransform.SetParent(transform, false);
-		texttransform.localPosition = Vector3.zero;
-		texttransform.sizeDelta = new Vector2(width / TEXTSCALE, height / TEXTSCALE);
-		texttransform.localScale = new Vector3(TEXTSCALE, TEXTSCALE, TEXTSCALE);
-
-		var text = newobj.text = textmesh.GetComponent<TextMeshProUGUI>();
-		text.text = $"{Assets.SPRITE_AP} Placeholder";
-		text.alignment = TextAlignmentOptions.Midline;
-		text.color = Color.black;
-		text.enableAutoSizing = true;
-		text.enableKerning = true;
-		text.enableWordWrapping = false;
-		text.margin = new Vector4(TEXTMARGIN_H, TEXTMARGIN_V, TEXTMARGIN_H, TEXTMARGIN_V);
-		text.fontSize = FONTSIZE;
-		text.fontSizeMax = FONTSIZE;
-		text.fontSizeMin = FONTSIZE / 2;
+		textmesh.transform.localScale = new Vector3(TEXTSCALE, TEXTSCALE, TEXTSCALE);
+		newobj.text = textmesh.GetComponent<TextMeshProUGUI>();
+		newobj.text.margin = new Vector4(TEXTMARGIN_H, TEXTMARGIN_V, TEXTMARGIN_H, TEXTMARGIN_V);
 
 		return newobj;
 	}
