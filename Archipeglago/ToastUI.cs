@@ -41,7 +41,7 @@ public class ToastUI : MonoBehaviour {
 
 		float width = Assets.TOASTBG.rect.width * BGIMGSCALE;
 		float height = Assets.TOASTBG.rect.height * BGIMGSCALE;
-		var panel = UI.CreateObject("ArchipelagoToast", cam.gameObject, width, height);
+		var panel = UIKit.CreateObject("APToast", cam.gameObject, width, height);
 		var newobj = panel.AddComponent<ToastUI>();
 		var canvas = panel.AddComponent<Canvas>();
 		canvas.sortingLayerName = "UI Overlay";
@@ -55,11 +55,11 @@ public class ToastUI : MonoBehaviour {
 		newobj.offscreenPos = -viewheight - height * viewheight / 2;
 		panel.transform.localPosition = new Vector3(0, newobj.offscreenPos, 1);
 
-		var bg = UI.CreateImage("ArchipelagoToastBackground", panel, Assets.TOASTBG);
+		var bg = UIKit.CreateImage("APToastBackground", panel, Assets.TOASTBG);
 		bg.transform.localScale = new Vector3(BGIMGSCALE, BGIMGSCALE, BGIMGSCALE);
 
-		var textmesh = UI.CreateText(
-			"ArchipelagoToastText", panel, "", width / TEXTSCALE, height / TEXTSCALE,
+		var textmesh = UIKit.CreateText(
+			"APToastText", panel, "", width / TEXTSCALE, height / TEXTSCALE,
 			TextAlignmentOptions.Midline, FONTSIZE/2, FONTSIZE
 		);
 		textmesh.transform.localScale = new Vector3(TEXTSCALE, TEXTSCALE, TEXTSCALE);

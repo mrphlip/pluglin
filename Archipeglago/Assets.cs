@@ -14,6 +14,10 @@ public class Assets {
 	public static readonly Sprite PROGRESSION = MakeSprite(ARCHIPELAGOES, new Rect(32, 0, 16, 16));
 	public static readonly Sprite TRAP = MakeSprite(ARCHIPELAGOES, new Rect(48, 0, 16, 16));
 	public static readonly Sprite TOASTBG = MakeSprite(typeof(Assets).Assembly, "toast.png");
+	public static readonly Sprite LOGINBG = MakeSprite(typeof(Assets).Assembly, "loginpane.png");
+	public static readonly Sprite TEXTFIELDBG = MakeSprite(typeof(Assets).Assembly, "textfield.png", new Vector4(4, 4, 4, 4));
+	public static readonly Sprite BUTTONBG = MakeSprite(typeof(Assets).Assembly, "button.png", new Vector4(2, 4, 2, 4));
+	public static readonly Sprite BUTTONPRESSBG = MakeSprite(typeof(Assets).Assembly, "buttonpressed.png", new Vector4(2, 3, 2, 4));
 
 	public const string SPRITE_AP = "<voffset=-0.2em><size=200%><sprite name=\"ARCHIPELAGO\"></size></voffset>";
 	public const string SPRITE_USEFUL = "<voffset=-0.2em><size=200%><sprite name=\"ARCHIPELAGO_USEFUL\"></size></voffset>";
@@ -48,20 +52,28 @@ public class Assets {
 		return tex;
 	}
 
-	public static Sprite MakeSprite(Assembly assembly, string assetname) {
-		return MakeSprite(MakeTexture(GetAsset(assembly, assetname)));
+	public static Sprite MakeSprite(Assembly assembly, string assetname, Vector4? border = null) {
+		return MakeSprite(MakeTexture(GetAsset(assembly, assetname)), border);
 	}
 
-	public static Sprite MakeSprite(byte[] imagedata) {
-		return MakeSprite(MakeTexture(imagedata));
+	public static Sprite MakeSprite(byte[] imagedata, Vector4? border = null) {
+		return MakeSprite(MakeTexture(imagedata), border);
 	}
 
-	public static Sprite MakeSprite(Texture2D tex) {
-		return MakeSprite(tex, new Rect(0.0f, 0.0f, tex.width, tex.height));
+	public static Sprite MakeSprite(Texture2D tex, Vector4? border = null) {
+		return MakeSprite(tex, new Rect(0.0f, 0.0f, tex.width, tex.height), border);
 	}
 
-	public static Sprite MakeSprite(Texture2D tex, Rect bounds) {
-		return Sprite.Create(tex, bounds, new Vector2(0.5f, 0.5f), 8);
+	public static Sprite MakeSprite(Texture2D tex, Rect bounds, Vector4? border = null) {
+		return Sprite.Create(
+			texture: tex,
+			rect: bounds,
+			pivot: new Vector2(0.5f, 0.5f),
+			pixelsPerUnit: 100,
+			extrude: 0,
+			meshType: SpriteMeshType.Tight,
+			border: border ?? Vector4.zero
+		);
 	}
 
 	private static bool isRegistered = false;
