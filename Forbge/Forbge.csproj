@@ -4,6 +4,7 @@
     <TargetFramework>netstandard2.1</TargetFramework>
     <AssemblyName>Forbge</AssemblyName>
     <Product>Forbge</Product>
+    <BepInExPluginGuid>com.mrphlip.peglin.Forbge</BepInExPluginGuid>
     <Description>A mod framework for supporting new-content mods for Peglin</Description>
     <Version>0.0.1</Version>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>

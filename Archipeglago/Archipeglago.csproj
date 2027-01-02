@@ -4,6 +4,7 @@
 		<TargetFramework>netstandard2.1</TargetFramework>
 		<AssemblyName>Archipeglago</AssemblyName>
 		<Product>Archipeglago</Product>
+		<BepInExPluginGuid>com.mrphlip.peglin.Archipeglago</BepInExPluginGuid>
 		<Description>Archipelago Multiworld Randomiser Plugin for Peglin</Description>
 		<Version>0.0.1</Version>
 		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>

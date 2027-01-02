@@ -4,6 +4,7 @@
     <TargetFramework>netstandard2.1</TargetFramework>
     <AssemblyName>ForbgeSample</AssemblyName>
     <Product>Forbge Sample</Product>
+    <BepInExPluginGuid>com.mrphlip.peglin.ForbgeSample</BepInExPluginGuid>
     <Description>Sample content mods to show the workings of Forbge</Description>
     <Version>0.0.1</Version>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>

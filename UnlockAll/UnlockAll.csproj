@@ -4,6 +4,7 @@
     <TargetFramework>netstandard2.1</TargetFramework>
     <AssemblyName>UnlockAll</AssemblyName>
     <Product>Unlock All</Product>
+    <BepInExPluginGuid>com.mrphlip.peglin.UnlockAll</BepInExPluginGuid>
     <Description>Unlock everything in Custom Start</Description>
     <Version>0.0.1</Version>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
